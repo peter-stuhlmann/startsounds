@@ -1,0 +1,250 @@
+/* Global base styles and shared control styles. Component specifics live in the components. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  background-color: var(--color-bg);
+  /* Speaker grille: a faint dot pattern, far too light to affect text contrast. */
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-ink) 6%, transparent) 0.0625rem,
+    transparent 0.09375rem
+  );
+  background-size: 1.25rem 1.25rem;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+code,
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Panels: chunky cards with a hard offset shadow */
+
+.panel {
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: var(--border-thick) solid var(--color-line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-end: var(--space-4);
+  font-size: var(--text-xl);
+}
+
+.section-title::before {
+  content: '';
+  inline-size: 0.5rem;
+  block-size: 1.5rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(var(--color-tangerine), var(--color-magenta));
+}
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: var(--control-height);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-thin) solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: var(--weight-strong);
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-press);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.button:hover:not(:disabled) {
+  transform: translate(-0.0625rem, -0.0625rem);
+  box-shadow: 0.25rem 0.25rem 0 var(--color-shadow);
+}
+
+.button:active:not(:disabled) {
+  transform: translate(0.1875rem, 0.1875rem);
+  box-shadow: none;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.button--primary {
+  background: var(--color-tangerine);
+  color: var(--color-on-tangerine);
+}
+
+.button--danger {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.button--quiet {
+  border-color: var(--color-line);
+  box-shadow: none;
+}
+
+/* Form fields */
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+}
+
+.field__label {
+  font-weight: var(--weight-strong);
+}
+
+.input {
+  inline-size: 100%;
+  min-block-size: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--color-danger);
+  border-width: var(--border-thick);
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.check input {
+  flex: none;
+  inline-size: var(--check-size);
+  block-size: var(--check-size);
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.check input:disabled + label {
+  color: var(--color-ink-muted);
+}
+
+.hint {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.field-error {
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+}
+
+/* Decoration only: the alternative text after the slash keeps it from being read out. */
+.field-error::before {
+  content: '⚠ ';
+  content: '⚠ ' / '';
+}
+
+/* Error regions that announce changes stay in the page while empty. */
+.field-error:empty::before {
+  content: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  body {
+    background-image: none;
+  }
+
+  .panel,
+  .button,
+  .input {
+    border-color: CanvasText;
+  }
+
+  .button:disabled {
+    border-color: GrayText;
+    color: GrayText;
+    opacity: 1;
+  }
+
+  .section-title::before {
+    background: CanvasText;
+  }
+}

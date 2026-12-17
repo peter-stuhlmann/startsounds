@@ -1,0 +1,9 @@
+# Frontend
+node_modules/
+dist/
+coverage/
+.vitest/
+
+# Rust and Tauri
+target/
+src-tauri/gen/

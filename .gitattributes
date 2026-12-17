@@ -1,0 +1,7 @@
+# Same line endings on every system, as Prettier and rustfmt expect
+* text=auto eol=lf
+
+*.icns binary
+*.ico binary
+*.png binary
+*.wav binary

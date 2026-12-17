@@ -1,0 +1,10 @@
+[alias]
+# Line coverage of all decision-making code, which must stay at 100 %.
+# Left out: code that only binds the operating system or Tauri (win/, macos/, linux/,
+# audio.rs, src-tauri/src/shell/, main.rs). It is exercised by the platform integration
+# tests on each system and by starting the real app.
+coverage = [
+  "llvm-cov", "--workspace",
+  "--ignore-filename-regex", '(src-tauri[\\/]src[\\/](shell[\\/]|main\.rs)|crates[\\/]platform[\\/]src[\\/]((win|macos|linux)[\\/]|audio\.rs))',
+  "--fail-under-lines", "100",
+]

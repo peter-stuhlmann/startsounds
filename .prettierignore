@@ -1,0 +1,14 @@
+# Rust, generators and documentation have their own tooling.
+crates/
+src-tauri/
+scripts/
+docs/
+target/
+.cargo/
+
+# Generated output
+dist/
+coverage/
+.vitest/
+node_modules/
+package-lock.json

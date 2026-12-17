@@ -1,0 +1,144 @@
+/*
+ * SoundStarter design tokens – "jukebox / mixing desk".
+ * Warm cream in light mode, deep ink in dark mode, tangerine + magenta as the accent pair.
+ *
+ * Every colour pair used for text or for the boundary of a control is listed here.
+ * tests/unit/tokens.test.ts reads these lines and checks them in both themes
+ * (WCAG 2.2 AA: text >= 4.5:1, UI parts and focus ring >= 3:1).
+ * Fills without their own boundary (tangerine buttons, magenta legends) always
+ * carry a --color-line-strong border, so only their text needs a pair.
+ *
+ * @contrast text --color-ink on --color-bg
+ * @contrast text --color-ink on --color-surface
+ * @contrast text --color-ink on --color-sunken
+ * @contrast text --color-ink on --color-highlight
+ * @contrast text --color-ink-muted on --color-bg
+ * @contrast text --color-ink-muted on --color-surface
+ * @contrast text --color-ink-muted on --color-sunken
+ * @contrast text --color-accent-text on --color-surface
+ * @contrast text --color-accent-text on --color-sunken
+ * @contrast text --color-magenta-text on --color-surface
+ * @contrast text --color-magenta-text on --color-sunken
+ * @contrast text --color-magenta-text on --color-highlight
+ * @contrast text --color-on-tangerine on --color-tangerine
+ * @contrast text --color-on-magenta on --color-magenta
+ * @contrast text --color-danger on --color-bg
+ * @contrast text --color-danger on --color-surface
+ * @contrast text --color-danger on --color-sunken
+ * @contrast text --color-success on --color-surface
+ * @contrast ui --color-line on --color-bg
+ * @contrast ui --color-line on --color-surface
+ * @contrast ui --color-line on --color-sunken
+ * @contrast ui --color-line on --color-highlight
+ * @contrast ui --color-line-strong on --color-bg
+ * @contrast ui --color-line-strong on --color-surface
+ * @contrast ui --color-line-strong on --color-sunken
+ * @contrast ui --color-accent on --color-surface
+ * @contrast ui --color-accent on --color-sunken
+ * @contrast ui --color-magenta on --color-surface
+ * @contrast ui --color-magenta on --color-sunken
+ * @contrast ui --color-focus on --color-bg
+ * @contrast ui --color-focus on --color-surface
+ * @contrast ui --color-focus on --color-sunken
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Light theme: warm cream */
+  --color-bg: #fbf0dc;
+  --color-surface: #fffaf1;
+  --color-sunken: #f6e4c4;
+  --color-highlight: #fde0ef;
+  --color-ink: #1b1230;
+  --color-ink-muted: #5a4a66;
+  --color-line: #7a6a80;
+  --color-line-strong: #1b1230;
+  --color-tangerine: #ff7a1a;
+  --color-on-tangerine: #1b1230;
+  --color-magenta: #c8126a;
+  --color-on-magenta: #ffffff;
+  --color-accent: #c85400;
+  --color-accent-text: #a33a00;
+  --color-magenta-text: #b00f5d;
+  --color-focus: #6d28d9;
+  --color-danger: #b3261e;
+  --color-success: #1f7a3a;
+  --color-shadow: #1b1230;
+  --color-backdrop: rgb(27 18 48 / 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark theme: deep ink */
+    --color-bg: #130d24;
+    --color-surface: #1e1636;
+    --color-sunken: #17102b;
+    --color-highlight: #3a1838;
+    --color-ink: #fff3df;
+    --color-ink-muted: #c9bddc;
+    --color-line: #9a8cb6;
+    --color-line-strong: #fff3df;
+    --color-tangerine: #ff8a3d;
+    --color-on-tangerine: #130d24;
+    --color-magenta: #ff4fa3;
+    --color-on-magenta: #130d24;
+    --color-accent: #ff8a3d;
+    --color-accent-text: #ffa463;
+    --color-magenta-text: #ff7dbb;
+    --color-focus: #ffd84d;
+    --color-danger: #ff8f85;
+    --color-success: #7fe0a0;
+    --color-shadow: #000000;
+    --color-backdrop: rgb(0 0 0 / 0.7);
+  }
+}
+
+:root {
+  /* Typography: system fonts only (offline, no downloads). */
+  --font-body:
+    system-ui, -apple-system, 'Segoe UI Variable Text', 'Segoe UI', Ubuntu, Cantarell, 'Noto Sans',
+    sans-serif;
+  --font-display:
+    ui-rounded, 'SF Pro Rounded', 'Segoe UI Variable Display', 'Segoe UI', 'Ubuntu', system-ui,
+    sans-serif;
+  --font-mono:
+    ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+  --weight-display: 900;
+  --weight-strong: 700;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-xxl: clamp(1.75rem, 1.2rem + 2.5vw, 2.5rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Shape */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999rem;
+  --border-thin: 0.125rem;
+  --border-thick: 0.1875rem;
+  --shadow-hard: 0.375rem 0.375rem 0 var(--color-shadow);
+  --shadow-press: 0.1875rem 0.1875rem 0 var(--color-shadow);
+
+  /* Controls: at least 24 x 24 px targets, comfortable 44 px for buttons */
+  --control-height: 2.75rem;
+  /* Room kept free above the sticky status bar; fits a three-line message. */
+  --status-bar-reserve: 8rem;
+  --check-size: 1.5rem;
+  --focus-ring: var(--border-thick) solid var(--color-focus);
+  --focus-offset: 0.1875rem;
+
+  --transition-fast: 120ms ease-out;
+}
